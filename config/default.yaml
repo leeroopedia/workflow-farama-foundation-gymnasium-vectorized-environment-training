@@ -1,0 +1,57 @@
+# Default configuration for A2C Vectorized Environment Training
+# ============================================================
+# Train an A2C agent on LunarLander-v3 using parallel environments.
+
+# Environment
+environment:
+  id: "LunarLander-v3"
+  num_envs: 10
+  max_episode_steps: 600
+  vectorization_mode: "sync"        # "sync" or "async"
+  randomize_domain: false
+
+# Domain randomization parameters (used when randomize_domain is true)
+domain_randomization:
+  gravity_mean: -10.0
+  gravity_std: 1.0
+  gravity_min: -11.99
+  gravity_max: -0.01
+  wind_power_mean: 15.0
+  wind_power_std: 1.0
+  wind_power_min: 0.01
+  wind_power_max: 19.99
+  turbulence_power_mean: 1.5
+  turbulence_power_std: 0.5
+  turbulence_power_min: 0.01
+  turbulence_power_max: 1.99
+
+# Training
+training:
+  n_updates: 1000
+  n_steps_per_update: 128
+  seed: 42
+
+# Agent / A2C hyperparameters
+agent:
+  gamma: 0.999
+  gae_lambda: 0.95
+  entropy_coef: 0.01
+  actor_lr: 0.001
+  critic_lr: 0.005
+  hidden_dim: 32
+
+# Device
+device: "cpu"                        # "cpu" or "cuda"
+
+# Visualization
+visualization:
+  rolling_window: 20
+  save_plots: true
+  plot_path: "outputs/training_plots.png"
+
+# Model persistence
+model:
+  save_weights: true
+  weights_dir: "outputs/weights"
+  actor_filename: "actor_weights.pt"
+  critic_filename: "critic_weights.pt"
